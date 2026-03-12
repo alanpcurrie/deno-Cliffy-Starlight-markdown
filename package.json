@@ -4,17 +4,21 @@
   "scripts": {
     "dev": "bun run --watch src/main.ts",
     "start": "bun run src/main.ts",
-    "build": "bun build ./src/main.ts --compile --outfile dist/markdown-organiser"
+    "build": "bun build ./src/main.ts --compile --outfile dist/markdown-organiser",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
-    "@effect/cli": "latest",
-    "@effect/platform": "latest",
-    "@effect/platform-node": "latest",
-    "effect": "latest",
-    "ts-pattern": "^5.0.0"
+    "@effect/cli": "^0.71.0",
+    "@effect/platform": "^0.92.1",
+    "@effect/platform-bun": "^0.81.1",
+    "effect": "latest"
   },
   "devDependencies": {
+   "@effect/language-service": "^0.72.0",
+    "@effect/vitest": "^0.26.0",
     "bun-types": "latest",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^3.2.4"
   }
 }

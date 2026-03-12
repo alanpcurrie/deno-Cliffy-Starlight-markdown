@@ -1,0 +1,35 @@
+name: Build Docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Build markdown-organiser binary
+        run: bun build ./src/main.ts --compile --outfile dist/markdown-organiser
+
+      - name: Generate docs from READMEs
+        run: ./dist/markdown-organiser --input . --config ./docs/astro.config.mjs
+
+      - name: Install docs dependencies
+        working-directory: docs
+        run: npm install
+
+      - name: Build Starlight site
+        working-directory: docs
+        run: npm run build
