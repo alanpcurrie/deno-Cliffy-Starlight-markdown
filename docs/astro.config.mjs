@@ -25,7 +25,8 @@ export default defineConfig({
             { label: 'nanookish', link: '/guides/nanookish' },
             { label: 'duke', link: '/guides/duke' },
           
-    { label: 'Deno Cliffy Starlight markdown', link: '/guides/deno_cliffy_starlight_markdown' },],
+    { label: 'Deno Cliffy Starlight markdown', link: '/guides/deno_cliffy_starlight_markdown' },
+    { label: 'Bun Cliffy Starlight markdown', link: '/guides/bun_cliffy_starlight_markdown' },],
         },
         {
           label: "Reference",
